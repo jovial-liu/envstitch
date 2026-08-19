@@ -1,0 +1,39 @@
+name: envstitch
+description: Check, generate, and validate environment variable contracts locally in GitHub Actions.
+author: envstitch contributors
+inputs:
+  path:
+    description: Project directory to scan.
+    required: false
+    default: .
+  strict:
+    description: Fail the step when envstitch reports a finding.
+    required: false
+    default: 'true'
+  format:
+    description: "Output format: human, json, markdown, or sarif."
+    required: false
+    default: human
+  output:
+    description: Optional file to receive the report.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Run envstitch
+      shell: bash
+      env:
+        ENVSTITCH_PATH: ${{ inputs.path }}
+        ENVSTITCH_STRICT: ${{ inputs.strict }}
+        ENVSTITCH_FORMAT: ${{ inputs.format }}
+        ENVSTITCH_OUTPUT: ${{ inputs.output }}
+      run: |
+        set -euo pipefail
+        args=(scan "$ENVSTITCH_PATH" --format "$ENVSTITCH_FORMAT")
+        if [[ "$ENVSTITCH_STRICT" == "true" ]]; then args+=(--strict); fi
+        if [[ -n "$ENVSTITCH_OUTPUT" ]]; then
+          node "$GITHUB_ACTION_PATH/bin/envstitch.mjs" "${args[@]}" > "$ENVSTITCH_OUTPUT"
+        else
+          node "$GITHUB_ACTION_PATH/bin/envstitch.mjs" "${args[@]}"
+        fi

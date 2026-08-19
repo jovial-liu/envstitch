@@ -1,0 +1,26 @@
+{
+  "name": "envstitch",
+  "version": "0.1.0",
+  "description": "A zero-config environment variable contract compiler for polyglot projects.",
+  "type": "module",
+  "bin": {
+    "envstitch": "./bin/envstitch.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "lint": "node --check bin/envstitch.mjs && node --check src/index.mjs && node --check src/scanner.mjs && node --check src/initializer.mjs && node --check src/config.mjs && node --check src/reporters.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["dotenv", "environment-variables", "developer-tools", "ci", "typescript", "security"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jovial-liu/envstitch"
+  },
+  "files": ["bin", "src", "LICENSE", "README.md"]
+}
